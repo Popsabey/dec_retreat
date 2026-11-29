@@ -36,9 +36,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const flyerModal = document.getElementById('flyerModal');
   const closeFlyerModal = document.getElementById('closeFlyerModal');
 
-  // FAQ Accordion
-  const faqItems = document.querySelectorAll('.faq-item');
-
   // --- INITIALIZE CONDITIONAL LOGIC ---
   function updateConditionalFields() {
     const selected = document.querySelector('input[name="schoolOrWork"]:checked');
@@ -50,14 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (conditionalFieldsWrapper) conditionalFieldsWrapper.classList.remove('hidden');
 
     if (selected.value === 'Student') {
-      deptLabel.innerHTML = 'Department <span class="text-amber-400">*</span>';
+      deptLabel.innerHTML = 'Department <span class="text-red-600">*</span>';
       deptInput.placeholder = 'e.g. Computer Science, Accounting, Medicine...';
-      schoolWorkLabel.innerHTML = 'School Name <span class="text-amber-400">*</span>';
+      schoolWorkLabel.innerHTML = 'School Name <span class="text-red-600">*</span>';
       schoolWorkInput.placeholder = 'e.g. EKSU, Federal Poly Ado, FUOYE...';
     } else {
-      deptLabel.innerHTML = 'Parastatal / Sector <span class="text-amber-400">*</span>';
+      deptLabel.innerHTML = 'Parastatal / Sector <span class="text-red-600">*</span>';
       deptInput.placeholder = 'e.g. Ministry of Health, Banking, Education, Business...';
-      schoolWorkLabel.innerHTML = 'Workplace Name <span class="text-amber-400">*</span>';
+      schoolWorkLabel.innerHTML = 'Workplace Name <span class="text-red-600">*</span>';
       schoolWorkInput.placeholder = 'e.g. Federal Teaching Hospital, First Bank, Self-Employed...';
     }
 
@@ -100,7 +97,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function validatePhone(phone) {
-    // Allows standard Nigerian formats: 080..., 090..., 070..., +234..., or international formats with 7 to 16 digits
     const cleaned = phone.replace(/[\s\-\(\)]/g, '');
     const phoneRegex = /^(\+?\d{7,16})$/;
     return phoneRegex.test(cleaned);
@@ -253,14 +249,6 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtnText.textContent = 'Submitting Registration...';
 
     try {
-      /*
-       * CRITICAL INTEGRATION NOTE:
-       * Google Apps Script Web Apps redirect (302) to script.googleusercontent.com.
-       * Sending with 'Content-Type: text/plain;charset=utf-8' allows modern browsers
-       * to send JSON in the body WITHOUT triggering a CORS preflight OPTIONS check,
-       * while Apps Script successfully parses e.postData.contents as JSON and returns
-       * { success: true, message: 'Registration received' }.
-       */
       const response = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: {
@@ -355,38 +343,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
-
-  // --- FAQ ACCORDION ---
-  faqItems.forEach(item => {
-    const questionBtn = item.querySelector('.faq-question');
-    const answer = item.querySelector('.faq-answer');
-    const icon = item.querySelector('.faq-icon');
-
-    if (questionBtn && answer) {
-      questionBtn.addEventListener('click', () => {
-        const isOpen = !answer.classList.contains('hidden');
-
-        // Close other FAQs
-        faqItems.forEach(otherItem => {
-          const otherAnswer = otherItem.querySelector('.faq-answer');
-          const otherIcon = otherItem.querySelector('.faq-icon');
-          if (otherAnswer && otherItem !== item) {
-            otherAnswer.classList.add('hidden');
-            if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
-          }
-        });
-
-        // Toggle current
-        if (isOpen) {
-          answer.classList.add('hidden');
-          if (icon) icon.style.transform = 'rotate(0deg)';
-        } else {
-          answer.classList.remove('hidden');
-          if (icon) icon.style.transform = 'rotate(180deg)';
-        }
-      });
-    }
-  });
 
   // --- DYNAMIC YEAR IN FOOTER ---
   const currentYearSpan = document.getElementById('currentYear');

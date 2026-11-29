@@ -3,23 +3,22 @@
 
 ![Retreat Flyer](assets/retreat-flyer.jpg)
 
-An elegant, mobile-first, conversion-focused registration website built for **Gospel Labour Ministry's** annual December retreat themed **"GRACE & GLORY"**, ministering **Apostle Joseph Ibrahim** from **December 24th – 27th, 2026** at `@Upper Room, GLM Auditorium, Off Housing Road, Olora Layout, Adebayo, Ado-Ekiti, Ekiti State, Nigeria`.
+An elegant, mobile-first registration website for **Gospel Labour Ministry's** annual December retreat themed **"GRACE & GLORY"**, ministering **Apostle Joseph Ibrahim** from **December 24th – 27th, 2026** at `@Upper Room, GLM Auditorium, Off Housing Road, Olora Layout, Adebayo, Ado-Ekiti, Ekiti State, Nigeria`.
 
 ---
 
 ## 🌟 Key Features
 
-* **Authentic Flyer Design Integration:** Deep crimson velvet, rich burgundy, and radiant gold color aesthetics extracted directly from the official event flyer.
-* **Mobile-First UX:** Tailored specifically for visitors clicking in from WhatsApp broadcasts and social links, featuring high-contrast typography, large touch targets, and zero horizontal shifting.
+* **Official Brand Language:** Designed in alignment with the official Gospel Labour Ministry website aesthetic — clean, high-contrast typography, generous spacing, brand red elements, and official church logo.
+* **Flyer-First Visual Hierarchy:** On mobile, the official retreat flyer leads the hierarchy directly after the church header. On desktop, the flyer is anchored prominently on the left-hand side.
 * **Custom In-Site Registration Form:** No third-party Google Forms embeds or redirects. Clean, native HTML5 form inputs with live validation, accessible focus states, and inline error indicators.
 * **Smart Conditional Fields:**
   * Choosing **Student** dynamically reveals **Department** and **School Name**.
   * Choosing **Working** dynamically reveals **Parastatal / Sector** and **Workplace Name**.
 * **Direct Google Sheets Integration:** Real-time data transmission to the Google Apps Script Web App endpoint, appending registrations directly to the church's master attendee spreadsheet.
-* **Reliable Submission Confirmation:** Uses a non-preflighted `text/plain` payload strategy to eliminate CORS preflight rejection while delivering verified `{ success: true, message: "Registration received" }` confirmation modals.
+* **Reliable Submission Confirmation:** Uses non-preflighted `text/plain` payload strategy to eliminate CORS preflight rejection while delivering verified `{ success: true, message: "Registration received" }` confirmation modals.
 * **Flyer Lightbox Modal:** Allows participants to inspect the full retreat flyer in high resolution.
-* **Venue & Logistics Information:** Clear directions to GLM Auditorium in Ado-Ekiti, along with accommodation and feeding guidance.
-* **Event FAQs:** Expandable accordion addressing questions regarding feeding, lodging, cost, and packing essentials.
+* **Event Schedule & Venue Details:** Detailed session schedule and directions with Google Maps link.
 
 ---
 
@@ -50,46 +49,22 @@ https://script.google.com/macros/s/AKfycbzCS1zoK0Gnhw-QoziTKKoQDlOI-Xns1luGy2fdC
 
 ## 🚀 Running Locally
 
-No complex dependencies or build steps are required. You can preview the website instantly:
-
-### Option 1: Direct File
-Simply open `index.html` in any modern web browser.
-
-### Option 2: Local Server
+Open `index.html` in any modern web browser or run:
 ```bash
-# Using Node / npx
 npx serve .
-
-# Or using Python 3
-python -m http.server 8000
 ```
-Open [http://localhost:3000](http://localhost:3000) or [http://localhost:8000](http://localhost:8000).
-
----
-
-## 🌐 Deployment
-
-### GitHub Pages (Automated)
-This repository includes a ready-to-run GitHub Actions workflow (`.github/workflows/deploy.yml`).
-1. In your GitHub repository settings, navigate to **Pages**.
-2. Under **Build and deployment > Source**, select **GitHub Actions**.
-3. Every push to `main` will automatically build and publish the live site.
-
-### Vercel / Netlify
-1. Connect this repository to your Vercel or Netlify account.
-2. Leave build settings as default (Framework: Other / Static, Output Directory: `./`).
-3. Deploy!
 
 ---
 
 ## 🏛️ Event Details Summary
 
 * **Host Ministry:** Gospel Labour Ministry (GLM)
+* **Tagline:** Bigger. Stronger. Faster
 * **Theme:** GRACE & GLORY
 * **Speaker:** Apostle Joseph Ibrahim
 * **Dates:** December 24th – 27th, 2026
+* **Schedule:** Thursday: 4PM (evening only), Friday and Saturday: Morning, Afternoon, and Evening Sessions, Sunday: 8AM
 * **Venue:** @Upper Room, GLM Auditorium, Off Housing Road, Olora Layout, Adebayo, Ado-Ekiti, Ekiti State, Nigeria.
-* **Admission:** 100% Free (Complimentary accommodation and feeding provided).
 
 ---
 
