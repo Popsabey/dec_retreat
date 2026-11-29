@@ -1,0 +1,19 @@
+{
+  "name": "dec-retreat",
+  "version": "1.0.0",
+  "description": "Gospel Labour Ministry December Retreat 2026 Registration Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "church",
+    "retreat",
+    "registration",
+    "gospel-labour-ministry",
+    "grace-and-glory"
+  ],
+  "author": "Gospel Labour Ministry",
+  "license": "MIT"
+}

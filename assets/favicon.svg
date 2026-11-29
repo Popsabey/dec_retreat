@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="50%" stop-color="#F59E0B" />
+      <stop offset="100%" stop-color="#B45309" />
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#991B1B" />
+      <stop offset="100%" stop-color="#450A0A" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#red)" />
+  <circle cx="32" cy="32" r="28" stroke="url(#gold)" stroke-width="2" fill="none" opacity="0.4" />
+  <!-- Flame / Crown motif -->
+  <path d="M32 10 C35 18 42 22 42 28 C42 34 37 38 32 38 C27 38 22 34 22 28 C22 22 29 18 32 10 Z" fill="url(#gold)" />
+  <path d="M16 46 L20 34 L28 42 L32 32 L36 42 L44 34 L48 46 Z" fill="url(#gold)" opacity="0.9" />
+  <rect x="16" y="47" width="32" height="4" rx="2" fill="url(#gold)" />
+</svg>
