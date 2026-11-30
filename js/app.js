@@ -109,6 +109,22 @@ document.addEventListener('DOMContentLoaded', () => {
     input.addEventListener('change', () => clearFieldError(input));
   });
 
+  const churchMemberRadios = document.querySelectorAll('input[name="churchMember"]');
+  churchMemberRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const err = document.getElementById('churchMemberError');
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+    });
+  });
+
+  const firstTimeRadios = document.querySelectorAll('input[name="firstTime"]');
+  firstTimeRadios.forEach(radio => {
+    radio.addEventListener('change', () => {
+      const err = document.getElementById('firstTimeError');
+      if (err) { err.textContent = ''; err.classList.add('hidden'); }
+    });
+  });
+
   // --- FORM VALIDATION ---
   function validateForm() {
     let isValid = true;
@@ -132,6 +148,40 @@ document.addEventListener('DOMContentLoaded', () => {
       isValid = false;
     } else {
       clearFieldError(genderInput);
+    }
+
+    // Church Member? (Required)
+    const selectedChurchMember = document.querySelector('input[name="churchMember"]:checked');
+    const churchMemberError = document.getElementById('churchMemberError');
+    if (!selectedChurchMember) {
+      if (churchMemberError) {
+        churchMemberError.textContent = 'Please indicate whether you are a member of our church.';
+        churchMemberError.classList.remove('hidden');
+      }
+      if (!firstErrorField) firstErrorField = document.getElementById('memberYes');
+      isValid = false;
+    } else {
+      if (churchMemberError) {
+        churchMemberError.textContent = '';
+        churchMemberError.classList.add('hidden');
+      }
+    }
+
+    // First Time? (Required)
+    const selectedFirstTime = document.querySelector('input[name="firstTime"]:checked');
+    const firstTimeError = document.getElementById('firstTimeError');
+    if (!selectedFirstTime) {
+      if (firstTimeError) {
+        firstTimeError.textContent = 'Please indicate whether this is your first time attending our retreat.';
+        firstTimeError.classList.remove('hidden');
+      }
+      if (!firstErrorField) firstErrorField = document.getElementById('firstTimeYes');
+      isValid = false;
+    } else {
+      if (firstTimeError) {
+        firstTimeError.textContent = '';
+        firstTimeError.classList.add('hidden');
+      }
     }
 
     // 3. Phone Number
@@ -233,6 +283,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const payload = {
       fullName: document.getElementById('fullName').value.trim(),
       gender: document.getElementById('gender').value,
+      churchMember: document.querySelector('input[name="churchMember"]:checked') ? document.querySelector('input[name="churchMember"]:checked').value : '',
+      firstTime: document.querySelector('input[name="firstTime"]:checked') ? document.querySelector('input[name="firstTime"]:checked').value : '',
       phone: document.getElementById('phone').value.trim(),
       email: document.getElementById('email').value.trim(),
       address: document.getElementById('address').value.trim(),

@@ -315,32 +315,81 @@
               <p id="fullNameError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
             </div>
 
-            <!-- 2. GENDER & 3. WHATSAPP PHONE (2-column on desktop) -->
+            <!-- 2. GENDER -->
+            <div>
+              <label for="gender" class="block text-sm font-bold text-gray-900 mb-1.5">
+                Gender <span class="text-red-600">*</span>
+              </label>
+              <div class="relative">
+                <select 
+                  id="gender" 
+                  name="gender" 
+                  required 
+                  class="w-full px-4 py-3 rounded-xl form-input-glm appearance-none pr-10 cursor-pointer"
+                >
+                  <option value="" disabled selected>Select Gender</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </div>
+              </div>
+              <p id="genderError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
+            </div>
+
+            <!-- CHURCH MEMBER? & FIRST TIME? (2-column on desktop) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
               
-              <!-- 2. Gender -->
+              <!-- Field: Church Member? -->
               <div>
-                <label for="gender" class="block text-sm font-bold text-gray-900 mb-1.5">
-                  Gender <span class="text-red-600">*</span>
+                <label class="block text-sm font-bold text-gray-900 mb-2">
+                  Are you a member of our church? <span class="text-red-600">*</span>
                 </label>
-                <div class="relative">
-                  <select 
-                    id="gender" 
-                    name="gender" 
-                    required 
-                    class="w-full px-4 py-3 rounded-xl form-input-glm appearance-none pr-10 cursor-pointer"
-                  >
-                    <option value="" disabled selected>Select Gender</option>
-                    <option value="Male">Male</option>
-                    <option value="Female">Female</option>
-                  </select>
-                  <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-gray-500">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                  </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="relative block cursor-pointer">
+                    <input type="radio" name="churchMember" value="Yes" class="sr-only radio-input" id="memberYes">
+                    <div class="radio-pill p-3 rounded-xl flex items-center justify-center text-center">
+                      <span class="font-bold text-sm text-gray-800">Yes</span>
+                    </div>
+                  </label>
+                  <label class="relative block cursor-pointer">
+                    <input type="radio" name="churchMember" value="No" class="sr-only radio-input" id="memberNo">
+                    <div class="radio-pill p-3 rounded-xl flex items-center justify-center text-center">
+                      <span class="font-bold text-sm text-gray-800">No</span>
+                    </div>
+                  </label>
                 </div>
-                <p id="genderError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
+                <p id="churchMemberError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
               </div>
 
+              <!-- Field: First Time? -->
+              <div>
+                <label class="block text-sm font-bold text-gray-900 mb-2">
+                  Is this your first time attending our retreat? <span class="text-red-600">*</span>
+                </label>
+                <div class="grid grid-cols-2 gap-3">
+                  <label class="relative block cursor-pointer">
+                    <input type="radio" name="firstTime" value="Yes" class="sr-only radio-input" id="firstTimeYes">
+                    <div class="radio-pill p-3 rounded-xl flex items-center justify-center text-center">
+                      <span class="font-bold text-sm text-gray-800">Yes</span>
+                    </div>
+                  </label>
+                  <label class="relative block cursor-pointer">
+                    <input type="radio" name="firstTime" value="No" class="sr-only radio-input" id="firstTimeNo">
+                    <div class="radio-pill p-3 rounded-xl flex items-center justify-center text-center">
+                      <span class="font-bold text-sm text-gray-800">No</span>
+                    </div>
+                  </label>
+                </div>
+                <p id="firstTimeError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
+              </div>
+
+            </div>
+
+            <!-- 3. WHATSAPP PHONE & 4. EMAIL ADDRESS (2-column on desktop) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              
               <!-- 3. WhatsApp Phone Number -->
               <div>
                 <label for="phone" class="block text-sm font-bold text-gray-900 mb-1.5">
@@ -359,23 +408,23 @@
                 <p class="text-[11px] text-gray-500 mt-1">Accepts Nigerian or international phone formats.</p>
               </div>
 
-            </div>
+              <!-- 4. Email Address -->
+              <div>
+                <label for="email" class="block text-sm font-bold text-gray-900 mb-1.5">
+                  Email Address <span class="text-red-600">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  placeholder="e.g. samuel@example.com"
+                  class="w-full px-4 py-3 rounded-xl form-input-glm"
+                  autocomplete="email"
+                >
+                <p id="emailError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
+              </div>
 
-            <!-- 4. EMAIL ADDRESS -->
-            <div>
-              <label for="email" class="block text-sm font-bold text-gray-900 mb-1.5">
-                Email Address <span class="text-red-600">*</span>
-              </label>
-              <input 
-                type="email" 
-                id="email" 
-                name="email" 
-                required 
-                placeholder="e.g. samuel@example.com"
-                class="w-full px-4 py-3 rounded-xl form-input-glm"
-                autocomplete="email"
-              >
-              <p id="emailError" class="hidden text-xs text-red-600 mt-1.5 font-semibold"></p>
             </div>
 
             <!-- 5. RESIDENTIAL ADDRESS -->
