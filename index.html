@@ -64,17 +64,16 @@
         <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-gray-600">
           <a href="#about" class="hover:text-red-600 transition-colors">About</a>
           <a href="#details" class="hover:text-red-600 transition-colors">Schedule & Venue</a>
-          <a href="#register" class="btn-glm-red px-6 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 shadow-sm">
+          <a href="#countdown" class="hover:text-red-600 transition-colors">Countdown</a>
+          <a href="#register" class="btn-glm-red px-6 py-2.5 rounded-full text-sm font-bold flex items-center justify-center">
             <span>Register</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
         </nav>
 
         <!-- Mobile Register Button -->
         <div class="md:hidden">
-          <a href="#register" class="btn-glm-red px-5 py-2 rounded-full text-xs font-bold flex items-center gap-1.5 shadow-sm">
+          <a href="#register" class="btn-glm-red px-5 py-2 rounded-full text-xs font-bold flex items-center justify-center">
             <span>Register</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
         </div>
       </div>
@@ -90,18 +89,13 @@
           <!-- LEFT COLUMN ON WEB / FIRST ON MOBILE: THE RETREAT FLYER -->
           <div class="lg:col-span-5 order-1 flex justify-center">
             <div class="relative w-full max-w-md mx-auto">
-              <div class="flyer-card bg-white cursor-pointer group" id="flyerTrigger" title="Click to view full flyer">
+              <div class="flyer-card bg-white cursor-pointer group" id="flyerTrigger" title="Click to view flyer">
                 <img 
                   src="./assets/retreat-flyer.jpg" 
                   alt="Special December Retreat: Grace & Glory Flyer" 
                   class="w-full h-auto object-contain block transition-transform duration-300 group-hover:scale-[1.01]"
                   loading="eager"
                 >
-                <!-- Zoom Overlay Pill -->
-                <div class="absolute bottom-3 right-3 bg-black/75 backdrop-blur-sm text-white px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>
-                  <span>View Full Flyer</span>
-                </div>
               </div>
             </div>
           </div>
@@ -147,9 +141,8 @@
 
             <!-- Call to Actions -->
             <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-              <a href="#register" class="w-full sm:w-auto btn-glm-red px-8 py-3.5 rounded-full text-base font-bold flex items-center justify-center gap-2.5 text-center shadow-md">
+              <a href="#register" class="w-full sm:w-auto btn-glm-red px-8 py-3.5 rounded-full text-base font-bold flex items-center justify-center text-center">
                 <span>Register for the Retreat</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
               </a>
 
               <a href="#details" class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-gray-300 bg-white text-gray-800 hover:border-gray-400 hover:bg-gray-50 font-bold text-center transition-all">
@@ -231,6 +224,49 @@
             </div>
           </div>
 
+        </div>
+
+      </div>
+    </section>
+
+    <!-- RETREAT COUNTDOWN SECTION -->
+    <section id="countdown" class="py-12 sm:py-16 bg-white border-t border-gray-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Countdown Container -->
+        <div id="countdownContainer" class="bg-white rounded-2xl border border-gray-200 p-6 sm:p-8 max-w-2xl mx-auto shadow-none">
+          <div class="grid grid-cols-4 divide-x divide-gray-200 text-center items-center">
+            
+            <!-- DAYS -->
+            <div class="px-2 sm:px-4">
+              <div id="countdownDays" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight">00</div>
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 mt-1 sm:mt-2">DAYS</div>
+            </div>
+
+            <!-- HRS -->
+            <div class="px-2 sm:px-4">
+              <div id="countdownHours" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight">00</div>
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 mt-1 sm:mt-2">HRS</div>
+            </div>
+
+            <!-- MINS -->
+            <div class="px-2 sm:px-4">
+              <div id="countdownMinutes" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight">00</div>
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 mt-1 sm:mt-2">MINS</div>
+            </div>
+
+            <!-- SEC -->
+            <div class="px-2 sm:px-4">
+              <div id="countdownSeconds" class="text-3xl sm:text-5xl md:text-6xl font-extrabold text-gray-900 tracking-tight">00</div>
+              <div class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-gray-500 mt-1 sm:mt-2">SEC</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Ended State -->
+        <div id="countdownEndedMessage" class="hidden text-center py-6">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-gray-900">The Retreat Has Begun!</h3>
         </div>
 
       </div>
@@ -458,7 +494,7 @@
               <button 
                 type="submit" 
                 id="submitBtn" 
-                class="w-full btn-glm-red py-4 px-6 rounded-xl text-base sm:text-lg font-bold flex items-center justify-center gap-3 transition-all shadow-md"
+                class="w-full btn-glm-red py-4 px-6 rounded-xl text-base sm:text-lg font-bold flex items-center justify-center gap-3 transition-all"
               >
                 <!-- Spinner SVG (hidden by default) -->
                 <svg id="submitSpinner" class="hidden w-5 h-5 animate-spin-custom text-white" fill="none" viewBox="0 0 24 24">
@@ -537,7 +573,7 @@
           <span>December 24th – 27th, 2026</span>
         </div>
         <div class="flex items-center justify-between">
-          <span class="font-bold text-gray-900">Minister:</span>
+          <span class="font-bold text-gray-900">Ministering:</span>
           <span>Apostle Joseph Ibrahim</span>
         </div>
         <div class="flex items-start justify-between gap-4">

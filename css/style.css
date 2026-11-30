@@ -56,23 +56,25 @@ body {
   box-shadow: 0 25px 50px -12px rgba(211, 47, 47, 0.2);
 }
 
-/* Buttons */
+/* Buttons - Zero Shadows */
 .btn-glm-red {
   background-color: #D32F2F;
   color: #FFFFFF;
   font-weight: 700;
-  transition: all 0.2s ease-in-out;
+  transition: background-color 0.2s ease-in-out;
+  box-shadow: none !important;
 }
 
 .btn-glm-red:hover:not(:disabled) {
   background-color: #B71C1C;
-  box-shadow: 0 10px 20px -5px rgba(211, 47, 47, 0.35);
-  transform: translateY(-1px);
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 .btn-glm-red:disabled {
   opacity: 0.65;
   cursor: not-allowed;
+  box-shadow: none !important;
 }
 
 /* Form Controls */

@@ -344,6 +344,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // --- RETREAT COUNTDOWN TIMER ---
+  // Confirmed target: December 24, 2026, at 4:00 PM Africa/Lagos (WAT, UTC+1)
+  const RETREAT_TARGET_UTC = new Date('2026-12-24T16:00:00+01:00').getTime();
+
+  const countdownContainer = document.getElementById('countdownContainer');
+  const countdownEndedMessage = document.getElementById('countdownEndedMessage');
+  const daysEl = document.getElementById('countdownDays');
+  const hoursEl = document.getElementById('countdownHours');
+  const minutesEl = document.getElementById('countdownMinutes');
+  const secondsEl = document.getElementById('countdownSeconds');
+
+  let countdownInterval = null;
+
+  function updateCountdown() {
+    const now = Date.now();
+    const distance = RETREAT_TARGET_UTC - now;
+
+    if (distance <= 0) {
+      if (countdownInterval) {
+        clearInterval(countdownInterval);
+        countdownInterval = null;
+      }
+      if (countdownContainer) countdownContainer.classList.add('hidden');
+      if (countdownEndedMessage) countdownEndedMessage.classList.remove('hidden');
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+    if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+  }
+
+  if (countdownContainer && daysEl) {
+    updateCountdown();
+    countdownInterval = setInterval(updateCountdown, 1000);
+
+    window.addEventListener('beforeunload', () => {
+      if (countdownInterval) clearInterval(countdownInterval);
+    });
+  }
+
   // --- DYNAMIC YEAR IN FOOTER ---
   const currentYearSpan = document.getElementById('currentYear');
   if (currentYearSpan) {
